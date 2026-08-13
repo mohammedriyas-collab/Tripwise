@@ -1,0 +1,78 @@
+#api call for creating user
+###
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username":"mr",
+    "email":"django@gmai.com",
+    "password":"pass@123"
+}
+
+
+#api call for adding a trip
+###
+POST http://127.0.0.1:8000/api/trips/
+Content-Type:  application/json
+Authorization: Basic django:pass@123
+
+{
+    "title":"vattavada",
+    "destination":"vattavada",
+    "start_date":"2026-10-15"
+}
+
+
+
+
+#api call for listing  trips
+### 
+GET http://127.0.0.1:8000/api/trips/
+Accept: application/json
+Authorization: Basic django:pass@123
+
+
+#api call for trip detail
+###
+GET http://127.0.0.1:8000/trips/1/
+Accept: application/json
+Authorization: Basic django:pass@123
+
+
+#api call for trip detail with another userid   
+###
+GET http://127.0.0.1:8000/trips/1/
+Accept: application/json
+Authorization: Basic mr:pass@123
+
+
+#api call for update
+###
+PUT http://127.0.0.1:8000/trips/1/
+Content-Type:  application/json
+Authorization: Basic django:pass@123
+
+{
+    "title":"family trip vagamon",
+    "destination":"illikkalkall",
+    "start_date":"2026-8-15"
+}
+
+
+
+#api call for delete 
+
+
+
+
+
+# api call for adding a member(user)
+###
+POST http://127.0.0.1:8000/api/trips/1/member/
+Content-Type: application/json
+Authorization: Basic django:pass@123
+
+{
+    "member":3
+}
+

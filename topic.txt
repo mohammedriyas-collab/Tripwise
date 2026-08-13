@@ -1,0 +1,38 @@
+django
+-architecture  M V T
+-view (View)
+-url mapping path(route,view)
+-csrf_excempt , method_decorator
+-models
+-orm queries
+-models relations (1:1, 1:M[ForiegnKey],M:M)
+-django.contrib.auth
+    -models [AbstractBaseUser,AbstractUser,User]
+djangorestframework
+-APIView
+-serializers
+    -Serializer
+    -ModelSerializer
+    -serialzer validationn def validate()
+    -serilazerRelations (StringRelatedField)
+-authentication
+    -BasicAuthentication
+    -TokenAuthentication
+    -jwt
+-permission
+    -ISAuthenticated
+    -IsAdminUser
+    -AllowAny
+    -IsAuthenticatedOrReadOnly
+    -CustomPermissions
+-GenericView
+    -CreateApiView
+    -ListApiView
+    -UpdateApiView
+    -DestroyApiView
+-pagination
+-filtering
+
+
+
+prpare notes for this
