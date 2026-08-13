@@ -34,7 +34,7 @@ Authorization: Basic django:pass@123
 
 #api call for trip detail
 ###
-GET http://127.0.0.1:8000/trips/1/
+GET http://127.0.0.1:8000/api/trips/1/
 Accept: application/json
 Authorization: Basic django:pass@123
 
@@ -73,6 +73,6 @@ Content-Type: application/json
 Authorization: Basic django:pass@123
 
 {
-    "member":3
+    "member":1
 }
 

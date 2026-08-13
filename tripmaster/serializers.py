@@ -25,6 +25,22 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 
+class TripMemberSerializer(serializers.ModelSerializer):
+
+    
+    
+    class Meta:
+
+        model = TripMember
+
+        fields = "__all__"
+
+        read_only_fields = ["id","trip","role","joined_at"]
+
+       
+
+
+
 class TripSerializer(serializers.ModelSerializer):
 
     created_by = serializers.StringRelatedField(read_only=True) #  to display the created by who at the  outpt time 
@@ -32,14 +48,16 @@ class TripSerializer(serializers.ModelSerializer):
 
    
     member_count = serializers.SerializerMethodField(read_only=True)# you want to add a field in model serilazer ; 
-    #then use this serilaizer.serilazermethodfild and onec it call ; out side of met class write funtion => def get_greeting(self,obj): retun  goodmorning
+    #then use this serilaizer.serilazermethodfild and onec it call ; out side of meta class write funtion => def get_member_coun(self,obj): retun  goodmorning
     
+    trip_members= serializers.SerializerMethodField(read_only=True)
+
 
     class Meta:
         model = Trip
         fields = "__all__"
 
-        read_only_fields=["id","created_by","created_at","updated_at"]    # dont write this line here; to give all detials to the creating time
+        read_only_fields=["id","created_by","created_at","updated_at","trip_members"]    # dont write this line here; to give all detials to the creating time
 
 
  
@@ -49,11 +67,11 @@ class TripSerializer(serializers.ModelSerializer):
 
         return TripMember.objects.filter(trip=trip_obj).count()
 
+    def get_trip_members(self,obj):
 
+        member = TripMember.objects.filter(trip=obj)
 
-class TripMemberSerializer(serializers.ModelSerializer):
+        serializer_instance = TripMemberSerializer(member,many=True)
 
-    class Meta:
+        return serializer_instance.data
 
-        model = TripMember
-       

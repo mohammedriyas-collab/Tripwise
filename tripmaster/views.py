@@ -5,7 +5,7 @@ from rest_framework import authentication,permissions
 from rest_framework.response import Response
 from rest_framework import serializers
 # Create your views here.
-from tripmaster.serializers import UserSerializer,TripSerializer
+from tripmaster.serializers import UserSerializer,TripSerializer,TripMemberSerializer
 from tripmaster.models import Trip,User,TripMember
 from tripmaster.permissions import OwnerOnly
 
@@ -117,26 +117,27 @@ class AddMemebrView(APIView):
 
     def post(self,request,pk):
 
+        tripd_id = pk
+        trip_object = get_object_or_404(Trip,id=tripd_id)
+
+        form_data=request.data #{member:3}
+
+
+        serializer_instance =TripMemberSerializer(data=form_data)
+
+        if serializer_instance.is_valid():
+
+            serializer_instance.save(trip=trip_object)
+
+            return Response(data=serializer_instance.data)
+        else:
+            return Response(data=serializer_instance.errors)
         
-        # form_data=request.data
-
-        trip_id = pk
-         
-        user_id = request.data.get("member")   #=> {"member":3} it take the 3 from formdata: the 3 is user id  
-
-        trip_object = get_object_or_404(Trip,id=trip_id)
-
-        user_object = get_object_or_404(User,id=user_id)
-
-        TripMember.objects.create(trip=trip_object,member=user_object)
-
-        return Response(data={"message":"member added..."})
-        
 
 
 
 
-        
+    
 
         
 
